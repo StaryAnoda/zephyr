@@ -397,14 +397,14 @@ static sys_slist_t afbr_s50_init_list = SYS_SLIST_STATIC_INIT(afbr_s50_init_list
 
 void afbr_s50_platform_init_hooks_add(struct afbr_s50_platform_init_node *node)
 {
-	sys_slist_append(&afbr_s50_init_list, &node->node);
+	sys_slist_append(afbr_s50_init_list, &node->node);
 }
 
 int afbr_s50_platform_init(struct afbr_s50_platform_data *platform_data)
 {
 	struct afbr_s50_platform_init_node *node;
 
-	SYS_SLIST_FOR_EACH_CONTAINER(&afbr_s50_init_list, node, node) {
+	SYS_SLIST_FOR_EACH_CONTAINER(afbr_s50_init_list, node, node) {
 		int err = node->init_fn(platform_data);
 
 		if (err) {
