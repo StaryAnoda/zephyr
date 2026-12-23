@@ -1,0 +1,6 @@
+shield:
+  name: st_mb1183_cam
+  full_name: ST MB1183 Rev C camera module
+  vendor: st
+  supported_features:
+    - video

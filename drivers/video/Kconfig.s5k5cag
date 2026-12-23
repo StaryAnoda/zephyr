@@ -1,0 +1,12 @@
+# Copyright (c) 2026 The Zephyr Project Contributors
+# SPDX-License-Identifier: Apache-2.0
+
+config VIDEO_S5K5CAG
+	bool "S5K5CAG CMOS digital image sensor"
+	select I2C
+	select GPIO if $(dt_compat_any_has_prop,$(DT_COMPAT_SAMSUNG_S5K5CAG),pwdn-gpios) || \
+			$(dt_compat_any_has_prop,$(DT_COMPAT_SAMSUNG_S5K5CAG),reset-gpios)
+	depends on DT_HAS_SAMSUNG_S5K5CAG_ENABLED
+	default y
+	help
+	  Enable driver for Samsung S5K5CAG CMOS digital image sensor.

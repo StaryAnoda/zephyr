@@ -178,7 +178,12 @@ static int stm32_dma_init(const struct device *dev)
 		return ret;
 	}
 
-	dma_cfg->dma_slot = DMA_REQUEST_DCMI;
+#if defined(DMA_REQUEST_DCMI)
+    /* Not every SoC HAL defines the request; otherwise keep the devicetree slot. */
+    dma_cfg->dma_slot = DMA_REQUEST_DCMI;
+#endif
+
+	// dma_cfg->dma_slot = DMA_REQUEST_DCMI;
 	dma_cfg->channel_direction = PERIPHERAL_TO_MEMORY;
 
 #if DT_HAS_COMPAT_STATUS_OKAY(st_stm32_dma_v1)

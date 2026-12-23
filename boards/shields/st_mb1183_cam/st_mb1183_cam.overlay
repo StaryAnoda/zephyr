@@ -1,0 +1,22 @@
+/*
+ * Copyright 2026 STMicroelectronics
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/ {
+	chosen {
+		zephyr,camera = &dcmi;
+	};
+};
+
+&dcmi {
+	port {
+		dcmi_ep_in: endpoint {
+			remote-endpoint-label = "s5k5cag_ep_out";
+			bus-width = <8>;
+			hsync-active = <1>;
+			vsync-active = <1>;
+			pclk-sample = <1>;
+		};
+	};
+};

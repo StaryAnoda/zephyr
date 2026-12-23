@@ -1,0 +1,100 @@
+/*
+ * Copyright 2026 STMicroelectronics
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/pinctrl/stm32-pinctrl.h>
+
+&pinctrl {
+	s5k5cag_dcmi_hsync: s5k5cag-dcmi-hsync {
+		pinmux = <STM32_PINMUX('A', 4, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_pixclk: s5k5cag-dcmi-pixclk {
+		pinmux = <STM32_PINMUX('A', 6, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_vsync: s5k5cag-dcmi-vsync {
+		pinmux = <STM32_PINMUX('B', 7, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d0: s5k5cag-dcmi-d0 {
+		pinmux = <STM32_PINMUX('C', 6, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d1: s5k5cag-dcmi-d1 {
+		pinmux = <STM32_PINMUX('C', 7, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d2: s5k5cag-dcmi-d2 {
+		pinmux = <STM32_PINMUX('E', 0, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d3: s5k5cag-dcmi-d3 {
+		pinmux = <STM32_PINMUX('E', 1, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d4: s5k5cag-dcmi-d4 {
+		pinmux = <STM32_PINMUX('E', 4, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d5: s5k5cag-dcmi-d5 {
+		pinmux = <STM32_PINMUX('D', 3, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d6: s5k5cag-dcmi-d6 {
+		pinmux = <STM32_PINMUX('E', 5, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+
+	s5k5cag_dcmi_d7: s5k5cag-dcmi-d7 {
+		pinmux = <STM32_PINMUX('E', 6, AF13)>;
+		bias-pull-up;
+		slew-rate = "very-high-speed";
+	};
+};
+
+&qsh_030_i2c {
+	s5k5cag: camera@2d {
+		compatible = "samsung,s5k5cag";
+		reg = <0x2d>;
+		reset-gpios = <&mfx 11 GPIO_ACTIVE_LOW>;
+		pwdn-gpios = <&mfx 16 GPIO_ACTIVE_HIGH>;
+
+		port {
+			s5k5cag_ep_out: endpoint {
+				remote-endpoint-label = "dcmi_ep_in";
+			};
+		};
+	};
+};
+
+&dcmi {
+	status = "okay";
+	pinctrl-0 = <&s5k5cag_dcmi_hsync &s5k5cag_dcmi_pixclk &s5k5cag_dcmi_vsync
+		     &s5k5cag_dcmi_d0 &s5k5cag_dcmi_d1 &s5k5cag_dcmi_d2
+		     &s5k5cag_dcmi_d3 &s5k5cag_dcmi_d4 &s5k5cag_dcmi_d5
+		     &s5k5cag_dcmi_d6 &s5k5cag_dcmi_d7>;
+	pinctrl-names = "default";
+};
